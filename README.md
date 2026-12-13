@@ -37,12 +37,58 @@ STEP 5:Normalizing the data<BR>
 STEP 6:Splitting the data into test and train<BR>
 
 ##  PROGRAM:
-TYPE YOUR CODE HERE
+```
+# Importing Libraries
+import io
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.model_selection import train_test_split
+df=pd.read_csv("Churn_Modelling.csv",index_col="RowNumber")         # Read the dataset from drive
+df.head()
+```
+```
+ # Finding Missing Values
+df.isnull().sum()
+```
+```
+ # Check For Duplicates
+print(df.duplicated().sum())
+```
+```
+# Remove Unnecessary Columns
+df=df.drop(['Surname', 'Geography','Gender'], axis=1) 
+# Normalize the dataset
+scaler=StandardScaler()                                
+df=pd.DataFrame(scaler.fit_transform(df))
+df.head()
+```
+```
+# Split the dataset into input and output
+X,Y=df.iloc[:,:-1].values ,df.iloc[:,-1].values  
+
+ # Splitting the data for training & Testing
+print('Input:\n',X,'\nOutput:\n',Y) 
+Xtrain,Xtest,Ytrain,Ytest = train_test_split(X, Y, test_size=0.2)  
+
+# X Train and Test
+print("Xtrain:\n" ,Xtrain, "\nXtest:\n", Xtest)    
+
+# Y Train and Test
+print("\nYtrain:\n" ,Ytrain, "\nYtest:\n", Ytest)
+```                  
 
 
 ## OUTPUT:
-SHOW YOUR OUTPUT HERE
 
+# DATASET:
+<img width="940" height="196" alt="image" src="https://github.com/user-attachments/assets/ccec79bc-60cc-4342-b880-7cc436327270" />
+# DATASET:
+<img width="260" height="617" alt="image" src="https://github.com/user-attachments/assets/1f520320-d44b-42e5-b477-385651c34e31" />
+# NORMALIZED DATA:
+<img width="915" height="205" alt="image" src="https://github.com/user-attachments/assets/d80d4940-72a3-4efe-b644-bdde7a041a5c" />
+# DATA SPLITTING and TRAIN AND TEST DATA:
+<img width="650" height="898" alt="image" src="https://github.com/user-attachments/assets/284ff73f-3c33-40b2-8d83-37d7338afd24" />
+<img width="700" height="152" alt="image" src="https://github.com/user-attachments/assets/da9065a5-61b4-46c5-bb05-e6c3b5654b38" />
 
 ## RESULT:
 Thus, Implementation of Data Preprocessing is done in python  using a data set downloaded from Kaggle.
